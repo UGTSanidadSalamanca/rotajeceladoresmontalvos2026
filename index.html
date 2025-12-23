@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>UGT | Celadores Los Montalvos 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; height: 100vh; display: flex; flex-direction: column; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .table-container { overflow: auto; flex: 1; }
+        thead th { position: sticky; top: 0; z-index: 30; }
+        .sticky-left { position: sticky; left: 0; z-index: 20; }
+        
+        td { min-width: 34px; height: 34px; }
+        
+        @media (max-width: 768px) {
+            .mobile-order-swap { display: flex; flex-direction: column; }
+            .grid-container { order: 1; height: 60vh; }
+            .summary-container { order: 2; }
+            td { min-width: 28px; height: 32px; font-size: 9px; }
+        }
+
+        /* Optimizaciones para PDF / Impresión */
+        @media print {
+            @page { size: landscape; margin: 1cm; }
+            header, footer, button, .no-print { display: none !important; }
+            body { background: white !important; height: auto !important; }
+            .grid-container { height: auto !important; overflow: visible !important; }
+            .summary-container { background: white !important; border: 1px solid #eee !important; margin-top: 20px !important; }
+            table { border-collapse: collapse !important; width: 100% !important; font-size: 8px !important; }
+            th, td { border: 1px solid #ddd !important; }
+            .sticky, .sticky-left { position: static !important; }
+            .bg-slate-900 { background: #333 !important; color: white !important; -webkit-print-color-adjust: exact; }
+            .SHIFT_COLORS { -webkit-print-color-adjust: exact; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <div id="root" class="h-full flex flex-col"></div>
+</body>
+</html>
